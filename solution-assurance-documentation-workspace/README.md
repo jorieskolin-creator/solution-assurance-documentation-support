@@ -17,7 +17,7 @@ The register documents credible failures and claimed controls. It does not compu
 
 ## Data boundary
 
-Drafts stay in this browser's localStorage. They do not sync across devices, and clearing browser data removes them. The optional AI feature sends only three categories selected in its dialog after consent; it does not send record text, files, or evidence. The app does not send drafts to Saidot or the Solution Assurance Engine.
+Drafts stay in this browser's localStorage. They do not sync across devices, and clearing browser data removes them. The optional AI feature sends only three categories selected in its dialog after consent; it does not send record text, files, or evidence. The app does not send drafts to the Solution Assurance Engine.
 
 Exports omit raw source excerpts and apply best-effort redaction and reference filtering. Do not enter credentials, restricted customer data or raw evidence payloads; review exported content before sharing. The HTML contains no executable scripts. For valid handoffs, it includes the same inert JSON as the separate JSON download. `integrity.payload_sha256` hashes the RFC 8785 canonical payload excluding `integrity`; it is not a signature. Honest gaps and unconfirmed drafts can be exported. Compilation blockers prevent the machine handoff but not the printable summary.
 

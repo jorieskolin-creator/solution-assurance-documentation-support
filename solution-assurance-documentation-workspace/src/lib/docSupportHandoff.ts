@@ -44,7 +44,7 @@ function* redactionFragments(record: Assessment): Iterable<string> {
       }
     }
   }
-  for (const ref of [record.answers.saidotReference, record.answers.engineReference, record.failureModeImport?.filePath]) {
+  for (const ref of [record.answers.engineReference, record.failureModeImport?.filePath]) {
     if (typeof ref === 'string' && !exportGeneralReference(ref)) yield ref
   }
   for (const item of record.evidence) {
@@ -106,7 +106,7 @@ export function prepareSummaryExport(record: Assessment, manifest?: RepositorySn
   const notApplicable: Assessment['notApplicable'] = {}
   for (const { id } of documentationFields) {
     if (Object.hasOwn(record.answers, id)) {
-      answers[id] = id === 'saidotReference' || id === 'engineReference'
+      answers[id] = id === 'engineReference'
         ? exportGeneralReference(record.answers[id]) : text(record.answers[id])
     }
     const refs = evidenceIds(record.evidenceRefs[id])
