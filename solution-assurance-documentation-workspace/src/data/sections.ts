@@ -10,7 +10,7 @@ export const sections: SectionDefinition[] = [
     title: 'Record setup',
     shortTitle: 'Setup',
     description: 'Identify the solution and connect this record to existing governance references when they already exist.',
-    guidance: 'Create only the record you can support now. Saidot and Engine references are optional identifiers, not integrations.',
+    guidance: 'Create only the record you can support now. Engine references are optional identifiers, not integrations.',
     fields: [
       { id: 'solutionName', label: 'Solution name', help: 'Use the name by which the solution is known in the governance process.', type: 'text', core: true, placeholder: 'e.g. Customer service drafting assistant' },
       { id: 'recordOwner', label: 'Record owner', help: 'The person responsible for keeping this documentation current.', type: 'text', core: true, placeholder: 'Name or role' },
@@ -24,7 +24,6 @@ export const sections: SectionDefinition[] = [
         { value: 'REVIEW_REEVALUATION', label: 'Review / Re-evaluation' },
         { value: 'RETIREMENT', label: 'Retirement' },
       ] },
-      { id: 'saidotReference', label: 'Saidot system reference', help: 'Optional inventory ID or link used to relate this summary to Saidot manually.', type: 'text', placeholder: 'Optional ID or reference' },
       { id: 'engineReference', label: 'Solution Assurance Engine reference', help: 'Optional case or assessment ID for later manual association.', type: 'text', placeholder: 'Optional case reference' },
     ],
   },

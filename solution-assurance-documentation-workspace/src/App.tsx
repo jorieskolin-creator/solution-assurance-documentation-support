@@ -376,7 +376,7 @@ export default function App() {
                       <div className="register-item-heading"><div><span className="evidence-id">{item.id}</span><h3 id={`${item.id}-heading`}>{item.title || 'Untitled evidence'}</h3></div><button type="button" className="icon-button" onClick={() => removeEvidence(item.id)} aria-label={`Remove ${item.id}`}><Trash2 size={16} aria-hidden="true" /></button></div>
                       <div className="register-grid">
                         <div className="wide-field"><label htmlFor={`${item.id}-title`}>Evidence title</label><input id={`${item.id}-title`} value={item.title} onChange={(event) => changeEvidence(item.id, { title: event.target.value })} placeholder="Policy, architecture, contract, test or operational record" /></div>
-                        <div className="wide-field"><label htmlFor={`${item.id}-reference`}>Source reference / location</label><input id={`${item.id}-reference`} value={item.reference} onChange={(event) => changeEvidence(item.id, { reference: event.target.value })} placeholder="Document ID, repository path, Saidot reference or controlled location" /></div>
+                        <div className="wide-field"><label htmlFor={`${item.id}-reference`}>Source reference / location</label><input id={`${item.id}-reference`} value={item.reference} onChange={(event) => changeEvidence(item.id, { reference: event.target.value })} placeholder="Document ID, repository path or controlled location" /></div>
                         <div><label htmlFor={`${item.id}-type`}>Source type</label><select id={`${item.id}-type`} value={item.type} onChange={(event) => changeEvidence(item.id, { type: event.target.value })}>{['Policy / standard', 'Contract / commitment', 'Architecture / design', 'Test / validation', 'Operational record', 'Decision record', 'Other'].map((option) => <option key={option}>{option}</option>)}</select></div>
                         <div><label htmlFor={`${item.id}-owner`}>Evidence owner</label><input id={`${item.id}-owner`} value={item.owner} onChange={(event) => changeEvidence(item.id, { owner: event.target.value })} placeholder="Person or role" /></div>
                         <div><label htmlFor={`${item.id}-basis`}>Evidence basis</label><select id={`${item.id}-basis`} value={item.basis} onChange={(event) => changeEvidence(item.id, { basis: event.target.value })}>{Object.entries(evidenceBasisLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></div>
@@ -441,7 +441,7 @@ export default function App() {
                 <button type="button" className="button button-secondary full-button" onClick={() => window.print()}><Printer size={16} aria-hidden="true" />Print / Save as PDF</button>
                 <p>The standalone HTML contains no executable scripts. Fix compilation blockers to include the embedded handoff or download it separately.</p>
               </section>
-              <section className="rail-section future-note"><div className="mono-label">Not in this draft</div><p>Clarity scoring, gate-depth analysis, remediation proposals, automated classification and direct Saidot/Engine integration remain later functions.</p></section>
+              <section className="rail-section future-note"><div className="mono-label">Not in this draft</div><p>Clarity scoring, gate-depth analysis, remediation proposals, automated classification and direct Engine integration remain later functions.</p></section>
             </>
           ) : (
             <>

@@ -120,7 +120,6 @@ describe('printable assessment and documentation handoff', () => {
     const rawNotice = 'Review marker not intended for export'
     const name = 'Record <em>review</em> & team\u2028notes'
     record.answers.solutionName = name
-    record.answers.saidotReference = '<em>Inventory note</em>'
     record.answers.engineReference = 'https://example.test/workspaces/record'
     record.answers.intendedPurpose = `Review overview\n${sourceRow}\n\`\`\`text\nPasted internal snippet\n\`\`\`\n${reference}\nEnd of overview`
     record.answers.unknownRawField = 'Unknown raw field marker'
@@ -147,7 +146,7 @@ describe('printable assessment and documentation handoff', () => {
     expect(embedded).not.toContain('&')
     expect(embedded).toContain('\\u2028')
     for (const omitted of [sourceRow, 'Pasted internal snippet', 'inline excerpt', reference, excludedLocation,
-      'Inventory note', 'https://example.test/not-repo-relative', 'Unknown raw field marker', rawNotice, '"excerpt"']) {
+      'https://example.test/not-repo-relative', 'Unknown raw field marker', rawNotice, '"excerpt"']) {
       expect(handOffText(html, handoffJson!)).not.toContain(omitted)
     }
     expect(handoff.record.answers.intendedPurpose).toContain('End of overview')
